@@ -1,0 +1,42 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("********Welcome to the Number Game********");
+        System.out.println("You'll have to guess the number in 10 chances");
+        System.out.println("Each wrong answer reduces 10pts");
+        System.out.println("Your total pts --> 100");
+        Random rand = new Random();
+        int n = rand.nextInt(100) + 1;
+        int cnt = 100,ch = 10,res=0;
+        while(ch>0 && res!=n){
+            System.out.print("Guess the number(0 - 100): ");
+            res = sc.nextInt();
+            System.out.println();
+            if(res == n){
+                System.out.println("You got it!!!!!");
+                System.out.println("Your current score:"+cnt);
+                break;
+            }
+            else if(res<n){
+                System.out.println("Greater than that");
+                System.out.println();
+                cnt-=10;
+                ch--;
+                System.out.println("You have "+ch+" chances");
+                System.out.println("Your current score:"+cnt);
+            }
+            else{
+                System.out.println("Lesser than that");
+                System.out.println();
+                cnt-=10;
+                ch--;
+                System.out.println("You have"+ch+"chances");
+                System.out.println("Your current score:"+cnt);
+            }
+        }if(ch<=0){
+            System.out.println("Oops..you're out of chances");
+        }
+        System.out.println("0-20 --> Noob\n20-40 --> Good\n40-60 --> Pro\n60-80 --> Lengendery\n80-100 --> Godly");
+    }
+}
